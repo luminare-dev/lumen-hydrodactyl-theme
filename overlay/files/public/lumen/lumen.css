@@ -595,3 +595,19 @@
         animation-duration: 0.01ms !important;
     }
 }
+
+/* ---------------------------------------------------------------------------------------------
+   API keys in admin tables (marked by boot.js): blurred until hovered, focused or clicked, so a
+   screenshot or a shared screen does not show them. Copy buttons still copy the full key.
+   --------------------------------------------------------------------------------------------- */
+:root[data-lumen] code[data-lumen-secret] {
+    filter: blur(5px);
+    cursor: pointer;
+    user-select: none;
+    transition: filter 0.2s var(--lumen-ease);
+}
+
+:root[data-lumen] code[data-lumen-secret]:is(:hover, :focus-visible, [data-revealed]) {
+    filter: none;
+    user-select: text;
+}

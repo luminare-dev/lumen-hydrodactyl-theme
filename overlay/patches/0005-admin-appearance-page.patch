@@ -18,14 +18,14 @@ index 1b9741b7..7ea45c6c 100644
  
  interface ExtendedWindow extends Window {
      SiteConfiguration?: SiteSettings;
-@@ -139,6 +141,7 @@ const AdminShell = () => {
+@@ -136,6 +138,7 @@ const AdminShell = () => {
+     const NavigationDatabases = useRef<HTMLAnchorElement>(null);
+     const NavigationBuckets = useRef<HTMLAnchorElement>(null);
+     const NavigationNests = useRef<HTMLAnchorElement>(null);
++    const NavigationAppearance = useRef<HTMLAnchorElement>(null);
      const NavigationMounts = useRef<HTMLAnchorElement>(null);
      const NavigationSettings = useRef<HTMLAnchorElement>(null);
      const NavigationApi = useRef<HTMLAnchorElement>(null);
-+    const NavigationAppearance = useRef<HTMLAnchorElement>(null);
- 
-     const navItems: AdminNavItem[] = [
-         {
 @@ -157,6 +160,14 @@ const AdminShell = () => {
              ref: NavigationSettings,
              end: false,

@@ -5,7 +5,9 @@
  *   from the tokens; with the toggle switched off, always the default;
  * - writes it to the panel's own appearance key, so the panel's theme toggle and settings agree;
  * - sets data-theme and the layout attributes on <html>;
- * - exposes window.Lumen.persistMode(), which the patched saveAppearance() calls.
+ * - exposes window.Lumen.persistMode(), which the patched saveAppearance() calls;
+ * - keeps the sidebar indicator on the item under the mouse (or the active one);
+ * - marks API keys in admin tables so the stylesheet can blur them until hovered.
  */
 (function () {
     'use strict';
@@ -103,4 +105,76 @@
             }
         },
     };
+
+    // ---- Sidebar indicator ------------------------------------------------------------------
+    // The panel moves the indicator with nth-child × (--nav-item-height + --nav-item-spacing).
+    // That drifts as soon as an item is taller than the variable says (two-line labels in the
+    // narrow rail) or the list holds more entries than it shows. Measure the real item instead.
+    function placeIndicator(container, li) {
+        if (!container) return;
+        var ind = container.querySelector('.sidebar-indicator');
+        if (!ind) return;
+        if (!li) {
+            ind.style.removeProperty('top');
+            return;
+        }
+        ind.style.setProperty('top', li.offsetTop + 'px', 'important');
+    }
+
+    function activeItem(container) {
+        return container.querySelector('.sidebar-nav-main > li[data-active="true"]');
+    }
+
+    document.addEventListener('mouseover', function (ev) {
+        var li = ev.target && ev.target.closest && ev.target.closest('.sidebar-nav-main > li');
+        if (li) placeIndicator(li.closest('.sidebar-container'), li);
+    }, true);
+
+    document.addEventListener('mouseout', function (ev) {
+        var container = ev.target && ev.target.closest && ev.target.closest('.sidebar-container');
+        if (!container || (ev.relatedTarget && container.contains(ev.relatedTarget))) return;
+        placeIndicator(container, activeItem(container));
+    }, true);
+
+    // ---- API keys -----------------------------------------------------------------------------
+    var KEY_RE = /^(ptla|ptlc|ptlr|ptlu)_[A-Za-z0-9]{16,}$/;
+
+    function markSecrets(scope) {
+        var codes = (scope.querySelectorAll ? scope : document).querySelectorAll('code:not([data-lumen-secret])');
+        for (var i = 0; i < codes.length; i++) {
+            if (KEY_RE.test((codes[i].textContent || '').trim())) {
+                codes[i].setAttribute('data-lumen-secret', '');
+                codes[i].setAttribute('tabindex', '0');
+                codes[i].setAttribute('title', 'Hover or focus to show');
+            }
+        }
+    }
+
+    document.addEventListener('click', function (ev) {
+        var code = ev.target && ev.target.closest && ev.target.closest('code[data-lumen-secret]');
+        if (code) code.toggleAttribute('data-revealed');
+    });
+
+    function watch() {
+        markSecrets(document);
+        document.querySelectorAll('.sidebar-container').forEach(function (c) {
+            placeIndicator(c, activeItem(c));
+        });
+        if (!window.MutationObserver) return;
+        var pending = false;
+        new MutationObserver(function () {
+            if (pending) return;
+            pending = true;
+            window.requestAnimationFrame(function () {
+                pending = false;
+                markSecrets(document);
+                document.querySelectorAll('.sidebar-container').forEach(function (c) {
+                    if (!c.matches(':hover')) placeIndicator(c, activeItem(c));
+                });
+            });
+        }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-active'] });
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch);
+    else watch();
 })();

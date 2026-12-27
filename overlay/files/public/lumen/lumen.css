@@ -121,13 +121,9 @@
     padding-right: var(--sidebar-padding);
 }
 
-:root[data-lumen] body[data-sidebar-minimized="true"] .sidebar-container:not([data-sidebar-minimized="false"]) .sidebar-indicator {
-    left: var(--sidebar-padding);
-}
-
 :root[data-lumen] body[data-sidebar-minimized="true"] .sidebar-container:not([data-sidebar-minimized="false"]) .nav-item {
     /* 64px box: the 60px indicator plus the 4px gap below it, as upstream. */
-    width: var(--indicator-width);
+    width: 100%;
     height: 4rem;
     gap: 0.25rem;
     padding: 0.25rem 0.25rem calc(var(--nav-item-spacing) + 0.25rem);
@@ -151,7 +147,8 @@
 
 :root[data-lumen][data-lumen-sidebar="floating"] .sidebar-container {
     --sidebar-initial-top: 0.75rem;
-    margin-right: 0.5rem;
+    margin-left: var(--lumen-gutter);
+    margin-right: var(--lumen-gutter);
     padding-top: 0.75rem;
     padding-bottom: 0.75rem;
     border: 1px solid var(--lumen-border-color);
@@ -610,4 +607,44 @@
 :root[data-lumen] code[data-lumen-secret]:is(:hover, :focus-visible, [data-revealed]) {
     filter: none;
     user-select: text;
+}
+
+/*
+ * Symmetric layout. The panel sizes the highlight as sidebar width minus twice --sidebar-padding
+ * while the items sit in a px-8 container, so with the theme's width, border and rail padding the
+ * highlight ended up off-centre. Both modes now share one inset: the container padding, the
+ * highlight's left and right edges and the item width all come from --sidebar-padding.
+ * The page gets one gutter between screen edge, sidebar, content and the other screen edge, and
+ * the "full" width really is full (the panel caps content at 120rem and centres it, which left
+ * blank bands on wide monitors).
+ */
+:root[data-lumen] {
+    --lumen-gutter: 0.75rem;
+}
+
+:root[data-lumen] body[data-sidebar-minimized="false"] {
+    --sidebar-padding: 0.875rem;
+}
+
+:root[data-lumen] .sidebar-container {
+    padding-left: var(--sidebar-padding);
+    padding-right: var(--sidebar-padding);
+}
+
+:root[data-lumen] .sidebar-container .sidebar-indicator {
+    left: var(--sidebar-padding);
+    right: var(--sidebar-padding);
+    width: auto;
+}
+
+@media (min-width: 1024px) {
+    :root[data-lumen][data-lumen-width="full"] [class~="max-w-[120rem]"] {
+        max-width: none;
+    }
+
+    :root[data-lumen][data-lumen-width="full"][data-lumen-sidebar="floating"] [class~="max-w-[120rem]"] {
+        width: auto;
+        margin-left: 0;
+        margin-right: var(--lumen-gutter);
+    }
 }

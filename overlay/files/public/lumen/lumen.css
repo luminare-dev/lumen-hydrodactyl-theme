@@ -648,3 +648,18 @@
         margin-right: var(--lumen-gutter);
     }
 }
+
+/*
+ * The panel gives the highlight a fixed px height (60px rail, 32px expanded) while the items are
+ * sized in rem, so with a browser font size below 16px the rail items shrink and the highlight
+ * overlaps the next one. Size it from the item box instead: item height minus the gap below it.
+ */
+:root[data-lumen] body[data-sidebar-minimized="true"] {
+    --nav-item-height: calc(4rem - var(--nav-item-spacing));
+    --indicator-height: var(--nav-item-height);
+}
+
+:root[data-lumen] body[data-sidebar-minimized="false"] {
+    --nav-item-height: calc(2.75rem - var(--nav-item-spacing));
+    --indicator-height: var(--nav-item-height);
+}

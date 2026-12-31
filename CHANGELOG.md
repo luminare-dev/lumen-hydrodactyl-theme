@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.1.2](https://github.com/luminare-dev/lumen-hydrodactyl-theme/compare/v0.1.1...v0.1.2) (2026-12-31)
+
+
+### Fixed
+
+* **overlay:** anchor the appearance nav ref where upstream main still matches ([#8](https://github.com/luminare-dev/lumen-hydrodactyl-theme/issues/8)) ([b519b75](https://github.com/luminare-dev/lumen-hydrodactyl-theme/commit/b519b75cbc9bec846562478432651523164f0964))
+* sidebar indicator follows the real item; blur API keys in admin tables ([#10](https://github.com/luminare-dev/lumen-hydrodactyl-theme/issues/10)) ([dbada46](https://github.com/luminare-dev/lumen-hydrodactyl-theme/commit/dbada463025b0aee54195c09a6dcf19b21ff26f9))
+* size the sidebar highlight from the item height ([#12](https://github.com/luminare-dev/lumen-hydrodactyl-theme/issues/12)) ([1897e9d](https://github.com/luminare-dev/lumen-hydrodactyl-theme/commit/1897e9d09429f27efd4799a4fa14dde5d83621d8))
+* symmetric sidebar insets and full-width content ([#11](https://github.com/luminare-dev/lumen-hydrodactyl-theme/issues/11)) ([277057b](https://github.com/luminare-dev/lumen-hydrodactyl-theme/commit/277057bf80d54dd07710bc45f45286aeb35fe4a2))
+
 ## [0.1.1](https://github.com/luminare-dev/lumen-hydrodactyl-theme/compare/v0.1.0...v0.1.1) (2026-11-25)
 
 
